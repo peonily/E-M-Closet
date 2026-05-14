@@ -2,7 +2,7 @@
   "name": "dubrella",
   "private": true,
   "scripts": {
-    "build": "node -e \"console.log('Static site: no build step required')\"",
+    "build": "node tools/build-static.js",
     "affiliate:app": "node tools/affiliate-admin/server.js"
   }
 }
