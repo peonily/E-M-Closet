@@ -6,10 +6,10 @@ const { URL } = require("url");
 const ROOT_DIR = path.resolve(__dirname, "..", "..");
 const PUBLIC_DIR = path.join(__dirname, "public");
 const SHOP_PATH = path.join(ROOT_DIR, "shop.html");
-const SITE_NAME = "Dubrella";
-const SITE_URL = String(process.env.SITE_URL || "https://dubrella.pages.dev").replace(/\/+$/, "");
+const SITE_NAME = "E&M Closet";
+const SITE_URL = String(process.env.SITE_URL || "https://em-closet.pages.dev").replace(/\/+$/, "");
 const PORT = Number(process.env.PORT || 4311);
-const DOMAIN_VERIFY = "3f9329f4428870c58c8b29e81cf2c699";
+const DOMAIN_VERIFY = "c7bffbf5ae412683f3f84e7bb657c9b9";
 const AMAZON_PRICE_LABEL = "Check the latest price on Amazon";
 const AMAZON_VIEW_LABEL = "VIEW ON AMAZON";
 
@@ -22,10 +22,11 @@ const AMAZON_HEADERS = {
 };
 
 const SECTION_FALLBACKS = [
-  { id: "dresses", keywords: ["dress", "mini dress", "midi dress", "maxi dress", "gown"] },
-  { id: "knits", keywords: ["cardigan", "sweater", "knit", "pullover", "jumper", "vest"] },
-  { id: "tops", keywords: ["blouse", "shirt", "cami", "camisole", "tank", "bodysuit", "corset", "top"] },
-  { id: "outer", keywords: ["jacket", "coat", "blazer", "trench", "puffer", "parka", "outerwear"] },
+  { id: "tops", keywords: ["shirt", "polo", "tee", "t-shirt", "henley", "overshirt", "top"] },
+  { id: "knits", keywords: ["cardigan", "knit", "pullover", "jumper", "vest"] },
+  { id: "sweaters", keywords: ["sweater", "crewneck", "turtleneck", "quarter zip", "quarter-zip"] },
+  { id: "coats-jackets", keywords: ["jacket", "coat", "trench", "puffer", "parka", "outerwear"] },
+  { id: "blazes", keywords: ["blazer", "sport coat", "sports coat", "suit jacket"] },
   { id: "bottoms", keywords: ["skirt", "trouser", "trousers", "pants", "jeans", "shorts", "leggings"] },
   { id: "shoes", keywords: ["heels", "heel", "boots", "boot", "flats", "sandals", "sneakers", "loafers", "mules", "shoe"] },
   { id: "bags", keywords: ["bag", "purse", "tote", "crossbody", "shoulder bag", "clutch", "satchel"] },
@@ -305,7 +306,7 @@ function deriveSummary(bullets, shortTitle) {
   }
 
   return truncate(
-    `A feminine fashion pick built around ${shortTitle} with a soft silhouette and easy outfit potential.`,
+    `A refined menswear pick built around ${shortTitle} with clean lines and easy outfit potential.`,
     175,
   );
 }
@@ -316,11 +317,11 @@ function deriveCardCopy(bullets, shortTitle) {
     return truncate(toSentenceCase(candidate), 155);
   }
 
-  return truncate(`A polished ${shortTitle} pick for soft, modern wardrobes and repeatable everyday styling.`, 155);
+  return truncate(`A polished ${shortTitle} pick for sartorial wardrobes and repeatable everyday styling.`, 155);
 }
 
 function deriveMetaDescription(shortTitle, cardCopy) {
-  return truncate(`Shop ${shortTitle} on Dubrella. ${cardCopy}`, 158);
+  return truncate(`Shop ${shortTitle} on ${SITE_NAME}. ${cardCopy}`, 158);
 }
 
 function inferSectionId(productText, sectionIds) {
@@ -701,15 +702,15 @@ ${renderProductMetaTags(data)}
 
   <script type="application/ld+json">${safeJson(richPinsGraph)}</script>
 
-  <link rel="icon" type="image/png" href="assets/DUBRELLA.png">
+  <link rel="icon" type="image/jpeg" href="assets/Create_favicon_for_E&M_Closet_202605142039.jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root { --critical-bg: #fff6fa; --critical-text: #2d1f28; }
+    :root { --critical-bg: #f4f3ed; --critical-text: #151515; }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--critical-bg); color: var(--critical-text); font-family: "Manrope", sans-serif; font-size: 16px; line-height: 1.5; }
-    .site-header { position: sticky; top: 0; z-index: 110; background: rgba(255, 246, 250, 0.96); border-bottom: 1px solid rgba(122, 74, 97, 0.14); }
+    .site-header { position: sticky; top: 0; z-index: 110; background: rgba(244, 243, 237, 0.96); border-bottom: 1px solid rgba(21, 21, 21, 0.12); }
     .nav { min-height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; }
   </style>
   <link rel="preload" href="styles.css" as="style">
@@ -722,13 +723,14 @@ ${renderProductMetaTags(data)}
 
   <header class="site-header">
     <nav class="nav container">
-      <a class="brand" href="index.html#home">DUBRELLA</a>
+      <a class="brand" href="index.html#home">E&M Closet</a>
       <ul class="menu">
         <li><a href="index.html#home">Home</a></li>
         <li><a href="shop.html">Shop</a></li>
-        <li><a href="blog.html">Blog</a></li>
+        <li><a href="blog.html">Blog (The Journal)</a></li>
         <li><a href="about.html">About Us</a></li>
-        <li><a href="index.html#categories">Categories</a></li>
+        <li><a href="index.html#categories">Collections</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
       </ul>
     </nav>
   </header>
@@ -752,7 +754,7 @@ ${gallery.media}
             <a class="product-back" href="shop.html#${escapeHtml(data.sectionId)}">Back to ${escapeHtml(data.sectionLabel)}</a>
           </div>
           <p class="product-disclosure">
-            Affiliate disclosure: As an Amazon Associate, Dubrella may earn from qualifying purchases.
+            Affiliate disclosure: As an Amazon Associate, E&M Closet may earn from qualifying purchases.
           </p>
           <p class="product-data-note">
             Product title${data.price ? ", price," : ""} and stock status were last verified on ${escapeHtml(data.publishedAt)}.
@@ -764,18 +766,21 @@ ${gallery.media}
 
   <footer class="site-footer">
     <div>
-      <strong>Dubrella</strong><br>
-      <span>Curated feminine fashion for dreamy, modern wardrobes.</span><br>
-      <span class="footer-disclosure">Some links may earn us a commission.</span>
+      <strong>E&M Closet</strong><br>
+      <span>The epitome of elegance.</span><br>
+      <span class="footer-disclosure">This website is a participant in the Amazon Services LLC Associates Program. As an Amazon Associate, we earn from qualifying purchases at no additional cost to you.</span>
     </div>
     <div class="footer-links">
       <a href="index.html#home">Home</a>
       <a href="shop.html">Shop</a>
-      <a href="blog.html">Blog</a>
+      <a href="blog.html">Blog (The Journal)</a>
       <a href="about.html">About Us</a>
-      <a href="index.html#categories">Categories</a>
+      <a href="index.html#categories">Collections</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="affiliate-disclosure.html">Affiliate Disclosure</a>
     </div>
-    <div>&copy; <span data-year></span> Dubrella</div>
+    <div>&copy; <span data-year></span> E&M Closet</div>
   </footer>
 
   <script src="script.js"></script>${gallery.script}

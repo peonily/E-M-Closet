@@ -142,5 +142,11 @@ els.publishBtn.addEventListener("click", async () => {
 });
 
 loadSections().catch((error) => {
-  setStatus(error.message, "status--error");
+  const isFileMode = window.location.protocol === "file:";
+  setStatus(
+    isFileMode
+      ? "This tool needs its local server for Amazon lookups and file publishing. Run `npm run affiliate:app`, then open http://localhost:4311/."
+      : error.message,
+    "status--error",
+  );
 });
