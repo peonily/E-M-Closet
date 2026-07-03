@@ -128,7 +128,7 @@ function setupHeaderSearch() {
     form.action = "blog.html";
     form.method = "get";
     form.setAttribute("role", "search");
-    form.setAttribute("aria-label", "Search E&M Closet");
+    form.setAttribute("aria-label", "Search AUGUSTUS");
 
     const input = document.createElement("input");
     input.className = "header-search__input";
@@ -182,7 +182,7 @@ function setupSharedFooter() {
   footerMount.outerHTML = `
     <footer class="site-footer">
       <div>
-        <strong>E&M Closet</strong><br>
+        <strong>AUGUSTUS</strong><br>
         <span>The epitome of elegance.</span><br>
         <span class="footer-disclosure">This website is a participant in the Amazon Services LLC Associates Program. As an Amazon Associate, we earn from qualifying purchases at no additional cost to you.</span>
       </div>
@@ -195,7 +195,7 @@ function setupSharedFooter() {
         <a href="privacy-policy.html">Privacy Policy</a>
         <a href="affiliate-disclosure.html">Affiliate Disclosure</a>
       </div>
-      <div>&copy; <span data-year></span> E&M Closet</div>
+      <div>&copy; <span data-year></span> AUGUSTUS</div>
     </footer>
   `.trim();
 }

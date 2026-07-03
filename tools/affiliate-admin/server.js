@@ -6,7 +6,7 @@ const { URL } = require("url");
 const ROOT_DIR = path.resolve(__dirname, "..", "..");
 const PUBLIC_DIR = path.join(__dirname, "public");
 const SHOP_PATH = path.join(ROOT_DIR, "shop.html");
-const SITE_NAME = "E&M Closet";
+const SITE_NAME = "AUGUSTUS";
 const SITE_URL = String(process.env.SITE_URL || "https://em-closet.pages.dev").replace(/\/+$/, "");
 const PORT = Number(process.env.PORT || 4311);
 const DOMAIN_VERIFY = "c7bffbf5ae412683f3f84e7bb657c9b9";
@@ -723,7 +723,7 @@ ${renderProductMetaTags(data)}
 
   <header class="site-header">
     <nav class="nav container">
-      <a class="brand" href="index.html#home">E&M Closet</a>
+      <a class="brand" href="index.html#home">AUGUSTUS</a>
       <ul class="menu">
         <li><a href="index.html#home">Home</a></li>
         <li><a href="shop.html">Shop</a></li>
@@ -754,7 +754,7 @@ ${gallery.media}
             <a class="product-back" href="shop.html#${escapeHtml(data.sectionId)}">Back to ${escapeHtml(data.sectionLabel)}</a>
           </div>
           <p class="product-disclosure">
-            Affiliate disclosure: As an Amazon Associate, E&M Closet may earn from qualifying purchases.
+            Affiliate disclosure: As an Amazon Associate, AUGUSTUS may earn from qualifying purchases.
           </p>
           <p class="product-data-note">
             Product title${data.price ? ", price," : ""} and stock status were last verified on ${escapeHtml(data.publishedAt)}.
@@ -766,7 +766,7 @@ ${gallery.media}
 
   <footer class="site-footer">
     <div>
-      <strong>E&M Closet</strong><br>
+      <strong>AUGUSTUS</strong><br>
       <span>The epitome of elegance.</span><br>
       <span class="footer-disclosure">This website is a participant in the Amazon Services LLC Associates Program. As an Amazon Associate, we earn from qualifying purchases at no additional cost to you.</span>
     </div>
@@ -780,7 +780,7 @@ ${gallery.media}
       <a href="privacy-policy.html">Privacy Policy</a>
       <a href="affiliate-disclosure.html">Affiliate Disclosure</a>
     </div>
-    <div>&copy; <span data-year></span> E&M Closet</div>
+    <div>&copy; <span data-year></span> AUGUSTUS</div>
   </footer>
 
   <script src="script.js"></script>${gallery.script}

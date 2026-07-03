@@ -70,7 +70,7 @@ a {
   color: inherit;
 }
 
-/* E&M Closet theme shared by all non-home pages. */
+/* AUGUSTUS theme shared by all non-home pages. */
 :root {
   --bg: #fde7ef;
   --bg-accent: #f9cddc;
@@ -1292,7 +1292,7 @@ body.nav-enhanced .menu {
   }
 }
 
-/* E&M Closet visual refresh */
+/* AUGUSTUS visual refresh */
 body {
   font-family: "Nunito", "Manrope", sans-serif;
   color: var(--text);
@@ -1883,7 +1883,7 @@ body.nav-enhanced .menu {
   }
 }
 
-/* E&M Closet sartorial editorial theme */
+/* AUGUSTUS sartorial editorial theme */
 :root {
   --bg: #f4f3ed;
   --bg-accent: #ebe9e1;
